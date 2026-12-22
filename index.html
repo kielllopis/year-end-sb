@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Squid Balls, From RPW Strangers to Lifelong Friends</title>
+  <link rel="icon" type="image/png" href="orange ball.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'sans-serif'],
+            hand: ['"Patrick Hand"', 'cursive'],
+            body: ['"Quicksand"', 'sans-serif'],
+            serif: ['"Lora"', 'serif'],
+          },
+          colors: {
+            sage: {
+              100: '#eef2ee',
+              200: '#d7e0d6',
+              300: '#b7c7b7',
+              400: '#92aa97',
+              600: '#5a7260',
+              800: '#2d3b32',
+              900: '#1d2720',
+            },
+            amberwarm: {
+              100: '#fff4dc',
+              200: '#fde2a8',
+              300: '#f8c362',
+              400: '#f29f33',
+              500: '#d97706',
+              700: '#92400e',
+              900: '#451a03',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base & Smooth Scroll */
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      font-family: 'Quicksand', sans-serif;
+      background-color: #1d2720;
+    }
+
+    /* Ambient Falling Leaves */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .leaf {
+      position: absolute;
+      top: -40px;
+      opacity: 0;
+      animation: leafFall linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes leafFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+      }
+      10% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate3d(var(--sway, 60px), 50vh, 0) rotate(180deg);
+      }
+      90% {
+        opacity: 0.75;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sway, 60px) * -0.5), 108vh, 0) rotate(360deg);
+      }
+    }
+
+    /* Ambient Flying Birds */
+    .bird-group {
+      position: absolute;
+      left: -120px;
+      opacity: 0;
+      animation: birdFly linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes birdFly {
+      0% {
+        opacity: 0;
+        transform: translate3d(-120px, 0, 0) scale(var(--bscale, 1));
+      }
+      8% {
+        opacity: 0.65;
+      }
+      45% {
+        transform: translate3d(48vw, var(--by, -35px), 0) scale(var(--bscale, 1));
+      }
+      90% {
+        opacity: 0.55;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(118vw, calc(var(--by, -35px) * -0.6), 0) scale(var(--bscale, 1));
+      }
+    }
+
+    .bird-wing {
+      animation: wingFlap 0.65s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes wingFlap {
+      from { transform: scaleY(1); }
+      to { transform: scaleY(-0.55); }
+    }
+
+    /* View Transitions */
+    .view-section {
+      transition: opacity 0.8s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hidden-view {
+      display: none !important;
+      opacity: 0;
+    }
+
+    /* Hero Brush Text & Tentacle Float */
+    .hero-title {
+      font-family: 'Fredoka', sans-serif;
+      text-shadow: 0 6px 24px rgba(45, 59, 50, 0.22), 0 2px 0 rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.03em;
+    }
+
+    .tentacle-sway {
+      transform-origin: bottom center;
+      animation: swaySlow 6s ease-in-out infinite;
+    }
+
+    @keyframes swaySlow {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(-6px); }
+    }
+
+    /* Candle Flame Flicker */
+    .candle-glow {
+      animation: flicker 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1); opacity: 0.78; }
+      30% { transform: scale(1.06); opacity: 0.92; }
+      55% { transform: scale(0.96); opacity: 0.74; }
+      80% { transform: scale(1.08); opacity: 0.95; }
+      100% { transform: scale(1.02); opacity: 0.85; }
+    }
+
+    .candle-flame {
+      animation: flameDance 1.1s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+    }
+
+    @keyframes flameDance {
+      0% { transform: scaleY(1) skewX(-3deg); }
+      50% { transform: scaleY(1.12) skewX(2deg); }
+      100% { transform: scaleY(0.95) skewX(3deg); }
+    }
+
+    /* Map Zoom Transition */
+    .map-zoom-active {
+      transform: scale(2.8) !important;
+      opacity: 0 !important;
+      filter: blur(4px);
+    }
+
+    /* Polaroid & Floating Elements */
+    .polaroid {
+      background: #fffcf5;
+      padding: 12px 12px 28px 12px;
+      border-radius: 6px;
+      box-shadow: 0 18px 38px rgba(69, 26, 3, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.05) !important;
+      box-shadow: 0 24px 48px rgba(69, 26, 3, 0.32);
+      z-index: 15;
+    }
+
+    /* 3D Flip Cards for RPW Names */
+   .flip-card {
+  perspective: 1100px;
+  height: 280px; /* increased from 210px */
+  width: 100%;
+  max-width: 295px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner,
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+  overflow-y: auto; /* allows scrolling if a note is extra long */
+}
+
+
+    /* 3D Interactive Envelope */
+    .envelope-stage {
+      perspective: 1200px;
+    }
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 430px);
+      height: 270px;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+    }
+    .envelope-wrapper:hover:not(.open) {
+      transform: translateY(-6px);
+    }
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #d7b78a, #c19b68);
+      border-radius: 10px;
+      box-shadow: 0 24px 50px rgba(69, 26, 3, 0.28);
+      z-index: 1;
+    }
+    .envelope-letter {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 8px;
+      height: 92%;
+      background-color: #fffdf7;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        rgba(180, 145, 95, 0.22) 28px
+      );
+      border-radius: 8px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), height 0.7s ease, opacity 0.5s ease;
+      overflow-y: auto;
+    }
+    .envelope-wrapper.open .envelope-letter {
+      transform: translateY(-145px) scale(1.04);
+      height: 360px;
+      z-index: 6;
+      box-shadow: 0 26px 60px rgba(69, 26, 3, 0.3);
+    }
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      background: linear-gradient(135deg, #e7cca3, #d2af7f);
+      border-radius: 10px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      background: linear-gradient(225deg, #e3c497, #cca673);
+      border-radius: 10px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      background: linear-gradient(to top, #dbb888, #ebd3ae);
+      border-radius: 10px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      background: linear-gradient(to bottom, #f0dbb9, #dbb988);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.25s;
+      z-index: 5;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      pointer-events: none;
+    }
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #c94b3a, #8b2116 70%, #63140c);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 210, 190, 0.35);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.4s ease;
+    }
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -44%) scale(0.45);
+      pointer-events: none;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #2b2118;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d97706;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    /* Custom subtle text glow */
+    .glow-text {
+      text-shadow: 0 2px 18px rgba(255, 215, 130, 0.55);
+    }
+  </style>
+</head>
+<body class="text-stone-900 antialiased selection:bg-amber-300 selection:text-amber-950">
+
+  <!-- Ambient Layer: Falling Leaves & Flying Birds (Shown in story sections) -->
+  <div id="ambient-layer" class="hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. MAIN LANDING PAGE                                                  -->
+  <!-- ===================================================================== -->
+  <section id="landing-view" class="view-section relative min-h-screen w-full overflow-hidden flex flex-col justify-between bg-gradient-to-b from-[#aebdb3] via-[#d3dac8] to-[#e9e3c9]">
+    <!-- Subtle misty top glow -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#8ea296]/30 via-transparent to-[#f6efd8]/35"></div>
+
+    <!-- Misty Background Pine Trees SVG -->
+    <svg class="pointer-events-none absolute bottom-[12%] left-0 w-full h-[55%] opacity-40" viewBox="0 0 1440 420" preserveAspectRatio="none" fill="none">
+      <g fill="#5b6f62">
+        <path d="M40 420 L70 250 L100 420 Z" />
+        <path d="M90 420 L130 210 L170 420 Z" />
+        <path d="M160 420 L195 270 L230 420 Z" />
+        <path d="M220 420 L270 190 L320 420 Z" />
+        <path d="M310 420 L345 280 L380 420 Z" />
+        <path d="M360 420 L410 230 L460 420 Z" />
+        <path d="M470 420 L500 300 L530 420 Z" />
+        <path d="M540 420 L575 260 L610 420 Z" />
+        <path d="M1080 420 L1115 270 L1150 420 Z" />
+        <path d="M1140 420 L1185 215 L1230 420 Z" />
+        <path d="M1220 420 L1265 255 L1310 420 Z" />
+        <path d="M1300 420 L1350 200 L1400 420 Z" />
+      </g>
+    </svg>
+
+    <!-- Soft Fog Overlay Layer -->
+    <div class="pointer-events-none absolute bottom-[10%] left-0 right-0 h-44 bg-gradient-to-t from-[#ede6cd] via-[#ede6cd]/65 to-transparent"></div>
+
+    <!-- Minimalist Top Spacing -->
+    <div class="h-12 sm:h-16"></div>
+
+    <!-- Hero Main Content -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-6 sm:px-10 md:px-14 flex flex-col md:flex-row items-center justify-between gap-10 pb-24 sm:pb-28">
+      <!-- Left: Title, Subtitle, Start Button -->
+      <div class="max-w-xl text-center md:text-left">
+        <h1 class="hero-title text-6xl sm:text-7xl lg:text-8xl font-bold text-white leading-[0.95] drop-shadow-sm select-none">
+          SQUID<br class="hidden sm:block" /> BALLS
+        </h1>
+        <p class="mt-5 text-lg sm:text-xl text-[#415145] font-body font-medium leading-relaxed">
+          Six years of late-night laughs, chaotic group chats, and a candle that never went out, since October 21, 2020
+        </p>
+        <div class="mt-9">
+          <button
+            id="start-btn"
+            class="group relative inline-flex items-center gap-3 px-9 py-4 rounded-full bg-[#7c3721] hover:bg-[#642b19] text-[#fff8eb] font-display text-xl tracking-wide shadow-[0_12px_28px_rgba(90,38,20,0.35)] hover:shadow-[0_16px_36px_rgba(90,38,20,0.45)] transition-all duration-300 hover:-translate-y-1 active:translate-y-0"
+          >
+            <span>START</span>
+            <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Whimsical Curved Organic Illustration Accent -->
+      <div class="tentacle-sway relative w-64 sm:w-80 md:w-[370px] flex justify-center items-end select-none">
+        <svg viewBox="0 0 360 360" class="w-full h-auto drop-shadow-[0_18px_28px_rgba(70,35,20,0.22)]">
+          <ellipse cx="185" cy="336" rx="78" ry="12" fill="#3e3a2a" opacity="0.45" />
+          <path d="M168 336 C168 250, 215 210, 175 150 C138 96, 52 140, 48 64 C45 20, 102 10, 114 48 C122 72, 96 86, 86 68 C78 52, 94 36, 106 46 C78 28, 66 56, 74 76 C88 112, 174 88, 204 148 C234 208, 205 268, 210 336 Z" fill="#8d361d" />
+          <g fill="#f0b67a" opacity="0.9">
+            <ellipse cx="188" cy="285" rx="7" ry="4" transform="rotate(-12 188 285)" />
+            <ellipse cx="195" cy="252" rx="7" ry="4" transform="rotate(-15 195 252)" />
+            <ellipse cx="196" cy="220" rx="6.5" ry="3.8" transform="rotate(-22 196 220)" />
+            <ellipse cx="186" cy="186" rx="6.5" ry="3.5" transform="rotate(-35 186 186)" />
+            <ellipse cx="164" cy="154" rx="6" ry="3.5" transform="rotate(-50 164 154)" />
+            <ellipse cx="128" cy="126" rx="6" ry="3.2" transform="rotate(-18 128 126)" />
+            <ellipse cx="88" cy="108" rx="5.5" ry="3" transform="rotate(35 88 108)" />
+          </g>
+          <path d="M214 336 C225 270, 310 250, 302 162 C296 105, 224 108, 226 158 C227 182, 256 188, 260 165 C262 148, 245 144, 245 156 C248 130, 280 132, 278 164 C276 218, 200 228, 192 336 Z" fill="#6f2814" />
+          <path d="M148 336 C152 285, 92 268, 96 216 C99 182, 138 178, 140 208 C142 224, 122 228, 120 212 C119 200, 130 198, 131 206 C128 190, 108 194, 112 218 C118 250, 178 265, 178 336 Z" fill="#a84325" />
+          <g fill="#f5c993" opacity="0.88">
+            <ellipse cx="148" cy="296" rx="5.5" ry="3" transform="rotate(20 148 296)" />
+            <ellipse cx="128" cy="264" rx="5" ry="2.8" transform="rotate(35 128 264)" />
+            <ellipse cx="110" cy="232" rx="4.5" ry="2.5" transform="rotate(60 110 232)" />
+          </g>
+          <path d="M40 120 Q34 134 40 138 Q46 134 40 120 Z" fill="none" stroke="#fff8eb" stroke-width="2" opacity="0.85" />
+          <path d="M278 106 Q273 116 278 120 Q283 116 278 106 Z" fill="none" stroke="#fff8eb" stroke-width="2" opacity="0.75" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Textured Grass Field Bottom Band -->
+    <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-24 sm:h-28 bg-gradient-to-t from-[#9e9471] via-[#bdb38c] to-[#dcd4b2]">
+      <svg class="w-full h-full opacity-55" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <path d="M0 100 L0 60 L20 40 L35 65 L55 30 L70 60 L90 45 L110 70 L130 25 L150 65 L175 40 L195 68 L220 35 L245 65 L270 48 L295 72 L320 28 L345 64 L370 42 L395 68 L420 32 L450 65 L480 44 L510 70 L540 28 L570 62 L600 40 L630 68 L660 35 L690 64 L720 42 L750 70 L780 30 L810 66 L840 44 L870 72 L900 28 L930 64 L960 40 L990 68 L1020 32 L1050 66 L1080 42 L1110 70 L1140 30 L1170 65 L1200 40 L1200 100 Z" fill="#827858" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. LOADING ANIMATION OVERLAY                                          -->
+  <!-- ===================================================================== -->
+  <div id="loading-view" class="hidden-view fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#1f2a22] via-[#2b261c] to-[#3f2514] text-[#fff6e5] px-6">
+    <div class="relative mb-6 flex items-center justify-center">
+      <div class="candle-glow absolute w-24 h-24 rounded-full bg-amber-400/25 blur-xl"></div>
+      <div class="relative flex flex-col items-center">
+        <div class="candle-flame w-4 h-7 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_20px_rgba(251,191,36,0.9)]"></div>
+        <div class="w-1 h-2 bg-stone-800 -mt-1"></div>
+        <div class="w-7 h-10 rounded-b-md rounded-t-sm bg-gradient-to-b from-[#fff7e6] to-[#e4caa0] shadow-md"></div>
+      </div>
+    </div>
+
+    <h2 class="font-display text-2xl sm:text-3xl md:text-4xl text-amber-100 text-center tracking-wide">
+      Dem Xn is collecting memories...
+    </h2>
+    <p id="loading-status" class="mt-3 text-sm sm:text-base text-amber-200/80 font-body h-6 text-center">
+      dusting off old group chats...
+    </p>
+
+    <div class="mt-7 w-full max-w-md h-3.5 bg-white/10 rounded-full p-0.5 overflow-hidden border border-amber-200/20 shadow-inner">
+      <div id="loading-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-600 via-amber-400 to-yellow-200 transition-all duration-200"></div>
+    </div>
+    <span id="loading-percent" class="mt-2 font-hand text-lg text-amber-200">0%</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. THE BEGINNING — INTERACTIVE MAP VIEW                               -->
+  <!-- ===================================================================== -->
+  <section id="map-view" class="hidden-view view-section fixed inset-0 z-40 overflow-hidden bg-[#1e130c] flex items-center justify-center cursor-pointer select-none">
+    <div id="map-zoom-container" class="relative w-full h-full flex items-center justify-center transition-all duration-[1100ms] ease-in-out">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(217,138,56,0.34),rgba(52,29,14,0.88)_62%,rgba(16,9,5,0.98)_100%)]"></div>
+
+      <svg viewBox="0 0 1200 720" class="relative z-10 w-[96%] max-w-5xl h-auto drop-shadow-[0_24px_60px_rgba(0,0,0,0.75)] rounded-[2.5rem] sm:rounded-full border-[10px] border-[#4e331e]/80">
+        <defs>
+          <radialGradient id="parchmentGrad" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#f7e2b8" />
+            <stop offset="55%" stop-color="#dfbc83" />
+            <stop offset="100%" stop-color="#9e6d3b" />
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="720" rx="48" fill="url(#parchmentGrad)" />
+        <g stroke="#7d4f24" stroke-width="1" opacity="0.22">
+          <circle cx="600" cy="360" r="240" fill="none" stroke-dasharray="6 8" />
+          <circle cx="600" cy="360" r="150" fill="none" />
+          <line x1="0" y1="360" x2="1200" y2="360" />
+          <line x1="600" y1="0" x2="600" y2="720" />
+          <line x1="180" y1="60" x2="1020" y2="660" />
+          <line x1="1020" y1="60" x2="180" y2="660" />
+        </g>
+        <g fill="#c99d62" stroke="#6b421f" stroke-width="2" opacity="0.88">
+          <path d="M180 220 C240 160, 350 150, 385 215 C410 265, 345 315, 315 350 C285 385, 290 430, 240 460 C190 420, 175 335, 195 290 Z" />
+          <path d="M510 170 C590 120, 720 135, 765 200 C810 265, 920 220, 965 295 C990 360, 910 430, 825 415 C740 400, 695 335, 650 375 C600 420, 560 490, 505 460 C465 435, 480 340, 520 295 C490 250, 470 210, 510 170 Z" />
+          <path d="M840 495 C895 470, 975 495, 980 555 C960 605, 880 610, 845 570 Z" />
+        </g>
+        <path d="M270 300 Q440 210 600 355 T860 320" fill="none" stroke="#992b1a" stroke-width="4" stroke-dasharray="9 9" />
+        <path d="M350 470 Q490 430 600 355 Q720 270 840 530" fill="none" stroke="#992b1a" stroke-width="3.5" stroke-dasharray="7 9" opacity="0.85" />
+        <g>
+          <circle cx="270" cy="300" r="9" fill="#992b1a" stroke="#fff3d6" stroke-width="3" />
+          <circle cx="350" cy="470" r="9" fill="#992b1a" stroke="#fff3d6" stroke-width="3" />
+          <circle cx="860" cy="320" r="9" fill="#992b1a" stroke="#fff3d6" stroke-width="3" />
+          <circle cx="840" cy="530" r="9" fill="#992b1a" stroke="#fff3d6" stroke-width="3" />
+          <circle cx="600" cy="355" r="22" fill="#f59e0b" opacity="0.35" class="candle-glow" />
+          <circle cx="600" cy="355" r="11" fill="#f59e0b" stroke="#fff8e7" stroke-width="3" />
+        </g>
+        <text x="600" y="396" text-anchor="middle" fill="#4f2d11" font-family="Fredoka, sans-serif" font-size="22" font-weight="600">Roleplay World</text>
+      </svg>
+
+      <div class="pointer-events-none absolute top-[12%] left-[12%] hidden sm:flex flex-col items-center">
+        <div class="candle-glow absolute -top-4 w-28 h-28 rounded-full bg-amber-400/30 blur-2xl"></div>
+        <div class="candle-flame w-4 h-7 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100"></div>
+        <div class="w-6 h-12 rounded-sm bg-gradient-to-b from-[#fff7e6] to-[#d6b384] shadow-xl"></div>
+      </div>
+      <div class="pointer-events-none absolute bottom-[14%] left-[20%] flex flex-col items-center">
+        <div class="candle-glow absolute -top-5 w-32 h-32 rounded-full bg-orange-400/35 blur-2xl"></div>
+        <div class="candle-flame w-5 h-8 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100"></div>
+        <div class="w-8 h-16 rounded-sm bg-gradient-to-b from-[#fff7e6] to-[#d6b384] shadow-xl"></div>
+      </div>
+      <div class="pointer-events-none absolute top-[18%] right-[14%] flex flex-col items-center">
+        <div class="candle-glow absolute -top-4 w-28 h-28 rounded-full bg-amber-300/30 blur-2xl"></div>
+        <div class="candle-flame w-4 h-7 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100"></div>
+        <div class="w-6 h-14 rounded-sm bg-gradient-to-b from-[#fff7e6] to-[#d6b384] shadow-xl"></div>
+      </div>
+
+      <div class="absolute inset-x-4 bottom-8 sm:bottom-12 z-20 flex flex-col items-center text-center pointer-events-none">
+        <div class="max-w-2xl bg-[#24160d]/78 backdrop-blur-md border border-amber-300/30 rounded-3xl px-6 py-5 sm:px-9 sm:py-6 shadow-[0_18px_45px_rgba(0,0,0,0.55)]">
+          <p class="font-serif text-base sm:text-lg md:text-xl text-[#fff3d8] leading-relaxed italic">
+            It all began in the Roleplay World, miles apart on a map, yet somehow landing in the exact same corner of the internet. Look how far we’ve come since then!
+          </p>
+        </div>
+        <div class="mt-4 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-sm font-semibold animate-pulse">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0zM11 8v6M8 11h6" />
+          </svg>
+          <span>Tap anywhere on the map to zoom in</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN SCROLLABLE STORY JOURNEY (SECTIONS 4, 5, 6, 7)                   -->
+  <!-- ===================================================================== -->
+  <main id="story-view" class="hidden-view view-section relative w-full overflow-hidden">
+
+    <!-- ----------------------------------------------------------------- -->
+    <!-- 4. SQUAD NAMES EVOLUTION SECTION                                  -->
+    <!-- ----------------------------------------------------------------- -->
+    <section id="squad-names" class="relative min-h-screen w-full py-20 sm:py-28 px-5 sm:px-8 overflow-hidden bg-gradient-to-b from-[#f9b547] via-[#f08c2b] to-[#d95d1e]">
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[140%] h-[500px] bg-[radial-gradient(ellipse_at_top,rgba(255,244,185,0.72),rgba(255,204,102,0.2)_45%,transparent_75%)]"></div>
+
+      <svg class="pointer-events-none absolute bottom-0 right-0 w-[340px] sm:w-[520px] lg:w-[680px] opacity-30" viewBox="0 0 600 480" fill="none">
+        <path d="M460 480 C445 360, 420 270, 310 210 C395 225, 445 255, 470 295 C490 220, 495 160, 465 100 C510 140, 535 215, 535 300 C555 245, 580 205, 600 185 L600 480 Z" fill="#5c2108" />
+        <ellipse cx="445" cy="140" rx="190" ry="120" fill="#a83b0a" />
+        <ellipse cx="320" cy="185" rx="135" ry="90" fill="#c9510c" />
+      </svg>
+
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <div class="max-w-3xl mx-auto text-center mb-16 sm:mb-24">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-amber-950/20 text-[#fff5dc] font-hand text-lg tracking-wide mb-4">
+            Chapter I • Est. October 21, 2020
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-[#fff8e8] drop-shadow-md">
+            Our Many Chaos Eras
+          </h2>
+          <p class="mt-6 text-lg sm:text-xl text-[#fff5dc] font-body leading-relaxed bg-[#6b2a0c]/30 backdrop-blur-sm border border-amber-200/25 rounded-3xl p-6 sm:p-8 shadow-lg">
+            We kicked things off on October 21, 2020. People came and went over the years, yet somehow our little candle kept burning. Remember all the names this squad went through before finally settling on the one we love today?
+          </p>
+        </div>
+
+        <div class="relative flex flex-col gap-12 sm:gap-16 pb-10">
+          <svg class="hidden md:block pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 900 760" preserveAspectRatio="none">
+            <path d="M210 70 C520 80, 650 180, 640 260 C630 350, 240 340, 240 440 C240 530, 520 520, 450 675" fill="none" stroke="#fff3c4" stroke-width="4" stroke-dasharray="10 12" opacity="0.7" />
+          </svg>
+
+          <!-- 1. Abnotyporist Squad -->
+          <div class="flex justify-start md:pl-8">
+            <div class="polaroid w-full max-w-xs -rotate-3 relative">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 bg-amber-200/75 rotate-2 shadow-sm"></div>
+              <div class="bg-gradient-to-br from-[#f6d594] to-[#e49d4b] rounded h-32 flex items-center justify-center p-4 text-center">
+                <span class="font-display text-2xl sm:text-3xl font-bold text-[#4e2107]">Abnotyporist Squad</span>
+              </div>
+              <p class="mt-3 text-center font-hand text-lg text-stone-700">Where the chaos and typos began ✨</p>
+            </div>
+          </div>
+
+          <!-- 2. Reypist Skwad (ERA #2 label removed) -->
+          <div class="flex justify-end md:pr-6">
+            <div class="relative max-w-md bg-[#fff8e7] text-[#4c2008] rounded-[2rem] rounded-br-md p-6 sm:p-7 shadow-[0_18px_38px_rgba(69,26,3,0.28)] rotate-2 hover:rotate-0 transition-transform duration-300 border-2 border-amber-300/60">
+              <h3 class="mt-1 font-display text-3xl sm:text-4xl font-bold text-[#8c2f0b]">Reypist Skwad</h3>
+              <p class="mt-2.5 text-sm italic text-stone-600 bg-amber-100/80 rounded-xl px-3.5 py-2 border border-amber-200">
+                *because our notifications were always sabog back then — meant no harm!
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. hellikad2 squad -->
+          <div class="flex justify-start md:pl-20">
+            <div class="relative max-w-sm bg-gradient-to-r from-[#f8e4be] via-[#fff5df] to-[#f4d39a] px-8 py-6 rounded-xl shadow-[0_16px_34px_rgba(69,26,3,0.26)] -rotate-2 hover:rotate-0 transition-transform duration-300 border-y-4 border-[#b46421]">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">🔥</span>
+                <span class="font-display text-2xl sm:text-3xl font-bold text-[#5c2508]">hellikad2 squad</span>
+              </div>
+              <p class="mt-2 font-hand text-lg text-[#7c3b14]">Late night chika & nonstop laughs</p>
+            </div>
+          </div>
+
+          <!-- 4. Transition pill -->
+          <div class="flex justify-center">
+            <div class="px-7 py-3.5 rounded-full bg-white/25 backdrop-blur-md border border-white/40 text-[#fff8e8] font-hand text-2xl shadow-lg rotate-1">
+              ...and a few more chaos eras
+            </div>
+          </div>
+
+          <!-- 5. Grand Finale Badge: SQUID BALLS -->
+          <div class="flex justify-center pt-4">
+            <div class="relative group bg-gradient-to-br from-[#fff9eb] via-[#fde3a7] to-[#f5b041] p-[4px] rounded-[2.2rem] shadow-[0_24px_60px_rgba(69,26,3,0.42)] hover:scale-105 transition-transform duration-300">
+              <div class="bg-[#4b1e08] rounded-[2rem] px-9 sm:px-14 py-8 text-center flex flex-col items-center">
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="relative flex flex-col items-center">
+                    <div class="candle-glow absolute -top-2 w-8 h-8 rounded-full bg-amber-300/60 blur-md"></div>
+                    <div class="candle-flame w-2.5 h-4 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100"></div>
+                    <div class="w-3.5 h-5 rounded-sm bg-[#fff5e0]"></div>
+                  </div>
+                  <span class="text-amber-300 uppercase tracking-[0.22em] text-xs font-bold">Today & Always</span>
+                </div>
+                <h3 class="glow-text font-display text-4xl sm:text-6xl font-bold text-[#fff8e6]">
+                  Squid Balls
+                </h3>
+                <p class="mt-2 font-hand text-xl text-amber-200">
+                  Our candle is still burning bright.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------- -->
+    <!-- 5. RPW NAMES TO REAL NAMES SECTION                                -->
+    <!-- ----------------------------------------------------------------- -->
+    <section id="rpw-names" class="relative w-full py-20 sm:py-28 px-5 sm:px-8 bg-gradient-to-b from-[#d95d1e] via-[#eb9d58] to-[#f5c78e]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-[#5a250b]/20 text-[#fff6e5] font-hand text-lg mb-3">
+            Chapter II • Trust & Growth
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#fff8ea] drop-shadow-sm">
+            Behind Every Alias Was a Real Friend
+          </h2>
+          <p class="mt-5 text-base sm:text-lg text-[#4b230c] bg-[#fff5e1]/75 backdrop-blur-sm rounded-3xl p-6 sm:p-7 leading-relaxed shadow-md font-medium">
+            We first met behind fictional names and glowing screens, just strangers crossing paths inside the Roleplay World. Somewhere between the late-night rants and shared inside jokes, those aliases slowly gave way to real voices, real stories, and real trust.
+          </p>
+          <p class="mt-3 text-sm text-[#5f2f12] font-semibold">
+            Tap or hover each card to flip and reveal a memory note!
+          </p>
+        </div>
+
+        <div id="rpw-cards-grid" class="flex flex-wrap justify-center gap-6 sm:gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------- -->
+    <!-- 6. VIDEO RECAP SECTION                                            -->
+    <!-- ----------------------------------------------------------------- -->
+    <section id="video-recap" class="relative w-full py-20 sm:py-28 px-5 sm:px-8 bg-gradient-to-b from-[#f5c78e] via-[#c77442] to-[#5e2f24]">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-black/20 text-amber-100 font-hand text-lg mb-3">
+          Chapter III • Sunset Cinema
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#fff6e5] drop-shadow-md">
+          A Look Back Through the Years
+        </h2>
+        <p class="mt-3 text-amber-100/90 text-base sm:text-lg max-w-2xl mx-auto">
+          Press play to relive the moments we’ve stacked up together.
+        </p>
+
+        <div class="mt-10 bg-[#2a1711] p-3 sm:p-5 rounded-[2rem] shadow-[0_26px_64px_rgba(0,0,0,0.48)] border border-amber-300/25">
+          <div id="cinema-screen" class="relative aspect-video w-full rounded-2xl overflow-hidden bg-black flex items-center justify-center">
+            <video id="recap-video" class="w-full h-full object-contain bg-black" controls playsinline preload="metadata">
+              <source src="recap.mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------- -->
+    <!-- 7. YEAR-END GACHA GROUP PHOTO & THANK YOU SECTION                 -->
+    <!-- ----------------------------------------------------------------- -->
+    <section id="gacha-section" class="relative w-full py-20 sm:py-28 px-5 sm:px-8 bg-gradient-to-b from-[#5e2f24] via-[#3d2322] to-[#23191d] text-[#fff6e5]">
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-amber-300/15 text-amber-200 font-hand text-lg mb-3">
+          Chapter IV • Year-End Finale
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-[#fff8eb]">
+          Year-End Gacha Group Photo
+        </h2>
+
+        <div class="mt-10 mx-auto max-w-2xl bg-[#fffaf0] p-4 sm:p-6 pb-8 rounded-xl shadow-[0_28px_70px_rgba(0,0,0,0.55)] -rotate-1 hover:rotate-0 transition-transform duration-500">
+         <div class="relative rounded-lg overflow-hidden bg-gradient-to-br from-[#fde6b8] via-[#f4b175] to-[#b56651] flex items-center justify-center">
+  <img id="gacha-photo-preview" src="image.jpg" class="w-full h-auto block" alt="Year-End Gacha Group Photo" />
+</div>
+
+
+          <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3 px-2">
+            <span class="font-hand text-xl text-stone-700">Together since Oct 21, 2020 🕯️</span>
+          </div>
+        </div>
+
+        <p class="mt-10 max-w-2xl mx-auto font-serif italic text-lg sm:text-xl text-amber-100/90 leading-relaxed">
+          Thank you for every late night, every laugh, and every memory that made this little corner of the world feel like home. Before you go, tap your name below to open a private note made just for you.
+        </p>
+
+        <div class="mt-12">
+          <p class="text-sm uppercase tracking-[0.2em] text-amber-300 font-bold mb-5">
+            Open your private letter
+          </p>
+          <div id="member-buttons" class="flex flex-wrap justify-center gap-3 sm:gap-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. PRIVATE MESSAGE PAGE (INTERACTIVE 3D ENVELOPE)                     -->
+  <!-- ===================================================================== -->
+  <section id="envelope-view" class="hidden-view view-section fixed inset-0 z-40 overflow-y-auto bg-gradient-to-b from-[#f6ead3] via-[#efe0c2] to-[#e4cea4] text-stone-800 px-5 py-10 sm:py-14 flex flex-col items-center justify-between">
+    <div class="w-full max-w-4xl flex items-center justify-between gap-4">
+      <button id="back-to-members-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#5c3018] hover:bg-[#44210f] text-[#fff6e5] text-sm font-semibold shadow-md transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Back to Members</span>
+      </button>
+      <span class="font-hand text-xl text-[#6e3d21]">Squid Balls Mail ✉️</span>
+    </div>
+
+    <div class="flex flex-col items-center justify-center my-8 sm:my-10 w-full">
+      <h2 id="envelope-heading" class="font-display text-3xl sm:text-4xl md:text-5xl text-[#4c2410] text-center mb-3">
+        A letter for Abegail
+      </h2>
+      <p id="envelope-hint" class="text-sm text-[#7c4d2e] font-medium mb-20 sm:mb-24 animate-pulse">
+        Tap the wax-sealed envelope to open your letter
+      </p>
+
+      <div class="envelope-stage flex justify-center w-full mt-2">
+        <div id="interactive-envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open private letter envelope">
+          <div class="envelope-back"></div>
+
+          <div class="envelope-letter">
+            <div class="flex items-center justify-between border-b border-amber-300/60 pb-2 mb-3">
+              <span id="letter-date" class="font-hand text-base text-amber-800">Squid Balls • Year-End</span>
+              <span class="text-lg">🕯️</span>
+            </div>
+            <p id="letter-greeting" class="font-serif font-semibold text-lg text-[#4c2410] mb-2"></p>
+            <p id="letter-body" class="font-serif text-[15px] leading-relaxed text-stone-700 whitespace-pre-line"></p>
+            <p id="letter-signoff" class="mt-5 font-hand text-xl text-[#7a3717] text-right"></p>
+          </div>
+
+          <div class="envelope-pocket-left"></div>
+          <div class="envelope-pocket-right"></div>
+          <div class="envelope-pocket-bottom"></div>
+          <div class="envelope-flap"></div>
+
+          <div class="wax-seal">
+            <span class="font-display text-lg text-amber-100 font-bold tracking-wider select-none">SB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full max-w-3xl text-center pt-4">
+      <p class="text-xs uppercase tracking-widest font-bold text-[#7c4d2e] mb-3">Open another envelope</p>
+      <div id="envelope-switcher" class="flex flex-wrap justify-center gap-2.5"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // ---- Data: RPW Flip Cards (Dem Xn removed as creator) ----
+    const rpwMembers = [
+      {
+        rpw: 'Hanni Meii',
+        realHint: 'Abegail',
+        quote: 'Dumadaan sa nagpipic — The most memorable moment ever. Walang picture na safe pag nandyan ka, Abe. Isa pa ung ice cream mo na never ko na nabili, pero hindi ko pa rin bibilhin kahit ilang beses pa tayo mag meet hihihi',
+        color: 'from-[#f4a261] to-[#e76f51]',
+        emoji: '🍂',
+      },
+      {
+        rpw: 'Aki Chan',
+        realHint: 'Kim',
+        quote: 'Ung 50 pesos load ko — 6 years had passed, yet there\'s not even a single load I purchased for you HAHA. Aki, utang ko pa rin sayo un hanggang ngayon. At this point, hindi na siya load, historical debt na siya. Pag yumaman ako, una kang babayaran ko, promise... siguro.',
+        color: 'from-[#d97706] to-[#b45309]',
+        emoji: '🍁',
+      },
+      {
+        rpw: 'Stik O Wafer Stick',
+        realHint: 'Jeyem',
+        quote: 'Nanununtok ng bida bida — Our biggest and strongest kua for a reason. Pag may bida-bida, pag may nang-aaway, pag may umiiyak na sa gc, ikaw agad yung lalabas. Hindi ka lang kuya, ikaw yung final boss na kakampi namin.',
+        color: 'from-[#c85a32] to-[#9a3412]',
+        emoji: '✨',
+      },
+      {
+        rpw: 'Andriel Syx',
+        realHint: 'Srayiel James',
+        quote: 'Schoolboy yiel — We know you as the most masipag student. Habang kami lutang, ikaw naka-uniform, ready, may baon pang sipag for all of us. Schoolboy yiel forever, kahit mag graduate ka na, yun pa rin tawag namin sayo.',
+        color: 'from-[#b45309] to-[#7c2d12]',
+        emoji: '🌾',
+      },
+      {
+        rpw: 'Bella UwU',
+        realHint: 'Ashley Maze',
+        quote: 'Tintin — I hope you still remember that memorable typo that became your nickname. Isang typo lang yun Asli, pero naging identity mo na siya for life. Wala nang Asli, Tintin ka na forever sa amin, sorry na lang HAHA.',
+        color: 'from-[#e76f51] to-[#a83b24]',
+        emoji: '🧡',
+      },
+    ];
+
+    // ---- Data: Private Letters for the 5 Members ----
+    const privateLetters = {
+      Abegail: {
+        greeting: 'Dear Abe,',
+        body: 'You are my sister, and you will always be my sister.\n\nYou have no idea how much you\'ve changed my life all these years. We\'ve been through so much together, from Genshin to Roblox, Minecraft to MLBB. but honestly, it was never just about the games. It was always about you being there.\n\nYou were the first online friend I ever met. In a world full of strangers I was told to be careful of, I found you—just a teenager like me, who somehow became one of the most important people in my life.\n\nThank you for making my hardest days feel lighter without even trying. As this year ends, I want you to know that I\'ll always be here for you, the same way you\'ve always been here for me. My shoulder, my ears, my sister... always.',
+        signoff: 'Always rooting for you,\nDem Xn 🕯️',
+      },
+      Maze: {
+        greeting: 'Dear Asli,',
+        body: 'You will always be my anak, Asli. Someone I want to guide, protect, and stay beside through everything.\n\nI know your course has been heavy on you lately. When you feel like giving up, remember why you started. Remember the version of you who chose this dream. Hold on to her.\n\nAnd please, don\'t do everything alone. Ask for help. Rest without feeling guilty. Your worth is not measured by your grades. You are doing your best, and that is enough.\n\nYou\'re also learning to be single again after heartbreaks that hurt you more than you admit. My only wish for you is this: heal slowly, love yourself loudly, and never settle for a love that makes you feel small. You deserve someone who chooses you clearly, gently, and fully. Until then, enjoy being yours.\n\nThank you for staying with us. You are never, ever a burden. Cheering you up, listening to you, being here for you, I\'ll always be glad to do it.',
+        signoff: 'With lots of gratitude,\nDem Xn 🕯️',
+      },
+      Jeyem: {
+        greeting: 'Dear Kua Xy,',
+        body: 'Life has been so busy for you, hasn\'t it? College, responsibilities, everything. Yet somehow, you never forgot us. You never left. You always found a way to update us, to check on us, to stay.\n\nThat\'s why I\'m so proud to call you our kua. Not just because you\'re the strongest, but because you stayed.\n\nBut kua, please remember—you don\'t always have to be the strong one. With us, you can be tired. You can be vulnerable. You can be honest when you\'re not okay. Let us be there for you, the way you\'ve always been there for us.\n\nTake college one day at a time. You don\'t need to have your whole life figured out right now. Rest, breathe, and trust your own pace. You\'re doing better than you think.\n\nAnd no matter how busy life gets, you\'ll always have a home to come back to. You\'ll always have us.',
+        signoff: 'Cheers to more years,\nDem Xn 🕯️',
+      },
+      Srayiel: {
+        greeting: 'Dear Jems,',
+        body: 'Out of everyone in SB, you were my first homie. We went through so many squads, so many groups that didn\'t last, until we finally found our home here, with them, and with each other.\n\nI used to always bother you, always look for you, even make those random Gacha edits for you, haha. I didn\'t understand it back then, but now I do. I just really enjoyed your company. I felt safe with you.\n\nNow you\'re in college, and I know life hasn\'t been easy on you. Please be gentle with yourself. You don\'t have to carry everything perfectly. It\'s okay to struggle, to rest, to not know what\'s next. I\'m already so proud of you for continuing, even when it\'s hard.\n\nI\'ll always be here, your first homie, cheering for you from the same place where we started.',
+        signoff: 'Always grateful for you,\nDem Xn 🕯️',
+      },
+      Kim: {
+        greeting: 'Dear Aki,',
+        body: 'We may not talk as often as the others, but please know that never made you less important to me.\n\nEvery conversation we have always comes at the right time. It\'s always funny, unserious, and genuine, exactly what I need when life gets too heavy. And thank you for always standing up for us. You may do it as a joke, but to me, it meant everything.\n\nYou\'ll always be my anak. So whenever things get hard, run to me. Tell me what\'s wrong. I\'ll listen, no judgment, just like always.',
+        signoff: 'Warmest hugs always,\nDem Xn 🕯️',
+      },
+    };
+
+    const memberNames = Object.keys(privateLetters);
+
+    // ---- Ambient Leaves & Flying Birds Generator ----
+    function initAmbientAnimations() {
+      const container = document.getElementById('ambient-layer');
+      container.innerHTML = '';
+
+      const leafColors = ['#e76f51', '#f4a261', '#e9c46a', '#c85a32', '#d97706'];
+      for (let i = 0; i < 14; i++) {
+        const leaf = document.createElement('div');
+        leaf.className = 'leaf';
+        const size = 14 + Math.random() * 14;
+        const left = Math.random() * 100;
+        const duration = 9 + Math.random() * 10;
+        const delay = Math.random() * 12;
+        const sway = (Math.random() > 0.5 ? 1 : -1) * (40 + Math.random() * 80);
+        const color = leafColors[i % leafColors.length];
+
+        leaf.style.left = left + '%';
+        leaf.style.width = size + 'px';
+        leaf.style.height = size + 'px';
+        leaf.style.animationDuration = duration + 's';
+        leaf.style.animationDelay = '-' + delay + 's';
+        leaf.style.setProperty('--sway', sway + 'px');
+
+        leaf.innerHTML = '<svg viewBox="0 0 24 24" fill="' + color + '" width="100%" height="100%"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>';
+        container.appendChild(leaf);
+      }
+
+      for (let b = 0; b < 4; b++) {
+        const bird = document.createElement('div');
+        bird.className = 'bird-group';
+        const top = 10 + Math.random() * 38;
+        const duration = 18 + Math.random() * 14;
+        const delay = Math.random() * 18;
+        const scale = 0.65 + Math.random() * 0.55;
+        const by = (Math.random() > 0.5 ? -1 : 1) * (20 + Math.random() * 45);
+
+        bird.style.top = top + '%';
+        bird.style.animationDuration = duration + 's';
+        bird.style.animationDelay = '-' + delay + 's';
+        bird.style.setProperty('--bscale', scale);
+        bird.style.setProperty('--by', by + 'px');
+
+        bird.innerHTML = '<svg width="46" height="22" viewBox="0 0 46 22" fill="none" stroke="#47200e" stroke-width="2.4" stroke-linecap="round" opacity="0.65"><path class="bird-wing" d="M2 14 Q12 2 23 13 Q34 2 44 14" /></svg>';
+        container.appendChild(bird);
+      }
+    }
+
+    // ---- Render RPW Flip Cards ----
+    function renderRPWCards() {
+      const grid = document.getElementById('rpw-cards-grid');
+      grid.innerHTML = rpwMembers
+        .map(function(m) {
+          return (
+            '<div class="flip-card" onclick="this.classList.toggle(\'flipped\')">' +
+              '<div class="flip-card-inner">' +
+                '<div class="flip-card-front bg-gradient-to-br ' + m.color + ' p-6 flex flex-col items-center justify-center text-center text-[#fff8eb] shadow-[0_14px_30px_rgba(69,26,3,0.22)] border border-white/25">' +
+                  '<span class="text-3xl mb-3">' + m.emoji + '</span>' +
+                  '<h3 class="font-display text-2xl font-bold leading-tight">' + m.rpw + '</h3>' +
+                  '<span class="mt-3 text-xs uppercase tracking-widest text-white/80 font-semibold">Tap to flip</span>' +
+                '</div>' +
+                '<div class="flip-card-back bg-[#fff9ec] p-6 flex flex-col items-center justify-center text-center text-[#4c210b] shadow-[0_14px_30px_rgba(69,26,3,0.26)] border-2 border-amber-300/70">' +
+                  '<span class="text-xs uppercase tracking-widest font-bold text-amber-700">' + m.realHint + '</span>' +
+                  '<p class="mt-3 font-serif italic text-sm leading-relaxed text-stone-700">"' + m.quote + '"</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    // ---- Render Member Buttons & Envelope Switcher ----
+    function renderMemberButtons() {
+      const mainContainer = document.getElementById('member-buttons');
+      const switcher = document.getElementById('envelope-switcher');
+
+      mainContainer.innerHTML = memberNames
+        .map(function(name) {
+          return (
+            '<button onclick="openMemberEnvelope(\'' + name + '\')" class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#3c1907] font-display text-lg font-semibold shadow-[0_10px_24px_rgba(0,0,0,0.3)] hover:-translate-y-1 transition-all duration-300">' +
+              name +
+            '</button>'
+          );
+        })
+        .join('');
+
+      switcher.innerHTML = memberNames
+        .map(function(name) {
+          return (
+            '<button data-member="' + name + '" onclick="openMemberEnvelope(\'' + name + '\')" class="switcher-btn px-4 py-1.5 rounded-full bg-[#fff5e1] hover:bg-amber-200 text-[#5c3018] border border-amber-400/50 text-sm font-semibold shadow-sm transition">' +
+              name +
+            '</button>'
+          );
+        })
+        .join('');
+    }
+
+    // ---- Flow Navigation Elements ----
+    const landingView = document.getElementById('landing-view');
+    const loadingView = document.getElementById('loading-view');
+    const mapView = document.getElementById('map-view');
+    const mapZoomContainer = document.getElementById('map-zoom-container');
+    const storyView = document.getElementById('story-view');
+    const envelopeView = document.getElementById('envelope-view');
+    const ambientLayer = document.getElementById('ambient-layer');
+
+    // Step 1 -> Step 2 (Loading) -> Step 3 (Map)
+    document.getElementById('start-btn').addEventListener('click', function() {
+      loadingView.classList.remove('hidden-view');
+      const bar = document.getElementById('loading-bar');
+      const pct = document.getElementById('loading-percent');
+      const status = document.getElementById('loading-status');
+
+      const ticks = [
+        { at: 15, text: 'dusting off old group chats...' },
+        { at: 45, text: 'gathering our RPW screenshots...' },
+        { at: 75, text: 'lighting the squad candle...' },
+        { at: 95, text: 'ready!' },
+      ];
+
+      let progress = 0;
+      const timer = setInterval(function() {
+        progress += Math.floor(Math.random() * 6) + 3;
+        if (progress > 100) progress = 100;
+        bar.style.width = progress + '%';
+        pct.textContent = progress + '%';
+
+        const currentTick = ticks.filter(function(t) { return progress >= t.at; }).pop();
+        if (currentTick) status.textContent = currentTick.text;
+
+        if (progress >= 100) {
+          clearInterval(timer);
+          setTimeout(function() {
+            landingView.classList.add('hidden-view');
+            loadingView.classList.add('hidden-view');
+            mapView.classList.remove('hidden-view');
+          }, 550);
+        }
+      }, 95);
+    });
+
+    // Step 3 (Map Zoom) -> Step 4..7 (Story Scroll Journey)
+    mapView.addEventListener('click', function() {
+      mapZoomContainer.classList.add('map-zoom-active');
+      setTimeout(function() {
+        mapView.classList.add('hidden-view');
+        storyView.classList.remove('hidden-view');
+        ambientLayer.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 900);
+    });
+
+    // Step 7 -> Step 8 (Private Envelope View)
+    const envelopeEl = document.getElementById('interactive-envelope');
+    const envelopeHint = document.getElementById('envelope-hint');
+
+    function openMemberEnvelope(name) {
+      const data = privateLetters[name];
+      if (!data) return;
+
+      envelopeEl.classList.remove('open');
+      envelopeHint.textContent = 'Tap the wax-sealed envelope to open your letter';
+
+      document.getElementById('envelope-heading').textContent = 'A letter for ' + name;
+      document.getElementById('letter-greeting').textContent = data.greeting;
+      document.getElementById('letter-body').textContent = data.body;
+      document.getElementById('letter-signoff').textContent = data.signoff;
+
+      document.querySelectorAll('.switcher-btn').forEach(function(btn) {
+        if (btn.dataset.member === name) {
+          btn.classList.add('bg-[#6b3416]', 'text-[#fff6e5]');
+          btn.classList.remove('bg-[#fff5e1]', 'text-[#5c3018]');
+        } else {
+          btn.classList.remove('bg-[#6b3416]', 'text-[#fff6e5]');
+          btn.classList.add('bg-[#fff5e1]', 'text-[#5c3018]');
+        }
+      });
+
+      storyView.classList.add('hidden-view');
+      envelopeView.classList.remove('hidden-view');
+      ambientLayer.classList.remove('hidden');
+    }
+
+    envelopeEl.addEventListener('click', function() {
+      const isOpen = envelopeEl.classList.toggle('open');
+      envelopeHint.textContent = isOpen
+        ? 'Tap the envelope to tuck the letter back in'
+        : 'Tap the wax-sealed envelope to open your letter';
+    });
+
+    document.getElementById('back-to-members-btn').addEventListener('click', function() {
+      envelopeView.classList.add('hidden-view');
+      storyView.classList.remove('hidden-view');
+      document.getElementById('gacha-section').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Initialize dynamic UI on load
+    window.addEventListener('DOMContentLoaded', function() {
+      initAmbientAnimations();
+      renderRPWCards();
+      renderMemberButtons();
+    });
+  </script>
+</body>
+</html>
